@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeHub - پلتفرم رزومه حرفه‌ای</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="page-landing" class="page active">
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">ResumeHub</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="showPage('page-login')">ورود</button>
+      <button class="btn-primary" onclick="showPage('page-register')">ثبت‌نام رایگان</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="floating-orb orb1"></div>
+    <div class="floating-orb orb2"></div>
+    <div class="floating-orb orb3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 پلتفرم شماره ۱ رزومه در ایران</div>
+      <h1 class="hero-title">رزومه‌ات رو<br><span class="gradient-text">به نمایش بذار</span></h1>
+      <p class="hero-subtitle">پروفایل حرفه‌ای بساز، با متخصصان ارتباط بگیر و مهارت‌هات رو به دنیا نشون بده</p>
+      <div class="hero-cta">
+        <button class="btn-hero" onclick="showPage('page-register')">همین الان شروع کن ←</button>
+        <button class="btn-ghost-hero" onclick="showLandingResumes()">کاوش در رزومه‌ها</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num" id="stat-users">۰</span><span class="stat-label">کاربر فعال</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><span class="stat-num" id="stat-resumes">۰</span><span class="stat-label">رزومه منتشر شده</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><span class="stat-num" id="stat-likes">۰</span><span class="stat-label">لایک دریافتی</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="resume-card-preview floating">
+        <div class="rcp-header">
+          <div class="rcp-avatar">A</div>
+          <div><div class="rcp-name">علی احمدی</div><div class="rcp-role">Full Stack Developer</div></div>
+          <div class="rcp-badge gold">🥇</div>
+        </div>
+        <div class="rcp-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Python</span></div>
+        <div class="rcp-stats"><span>👁 ۱.۲k</span><span>❤️ ۸۹</span><span>⬇️ ۲۳</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Landing Resumes Section -->
+  <section id="landing-resumes-section" class="landing-resumes hidden">
+    <div class="lr-container">
+      <h2>رزومه‌های برتر 🏆</h2>
+      <div id="landing-resumes-grid" class="resumes-grid"></div>
+      <div style="text-align:center;margin-top:32px;">
+        <button class="btn-primary" onclick="showPage('page-register')">برای مشاهده بیشتر ثبت‌نام کن</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== REGISTER PAGE ===== -->
+<div id="page-register" class="page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo"><span class="logo-icon">⬡</span> ResumeHub</div>
+      <h2 class="auth-title">ایجاد حساب کاربری</h2>
+      <p class="auth-subtitle">به جامعه متخصصان بپیوند</p>
+      <div id="register-error" class="error-msg hidden"></div>
+      <div id="register-success" class="success-msg hidden"></div>
+
+      <!-- Role Selection -->
+      <div class="role-select-section">
+        <p class="role-question">شما چه نقشی دارید؟</p>
+        <div class="role-options">
+          <div class="role-option active" id="role-member" onclick="selectRole('member')">
+            <div class="role-icon">💼</div>
+            <div class="role-title">متخصص / فریلنسر</div>
+            <div class="role-desc">می‌خوام رزومه‌ام رو منتشر کنم</div>
+          </div>
+          <div class="role-option" id="role-visitor" onclick="selectRole('visitor')">
+            <div class="role-icon">👀</div>
+            <div class="role-title">بازدیدکننده / کارفرما</div>
+            <div class="role-desc">می‌خوام رزومه‌های دیگران رو ببینم</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>نام کاربری</label>
+        <input type="text" id="reg-username" placeholder="مثال: ali_dev" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>نام نمایشی</label>
+        <input type="text" id="reg-displayname" placeholder="نام و نام خانوادگی" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" id="reg-password" placeholder="حداقل ۶ کاراکتر" class="form-input">
+      </div>
+      <button class="btn-primary btn-full" onclick="doRegister()">ثبت‌نام</button>
+      <p class="auth-switch">قبلاً ثبت‌نام کردی؟ <a onclick="showPage('page-login')">ورود</a></p>
+      <button class="btn-back" onclick="showPage('page-landing')">← بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="page-login" class="page">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo"><span class="logo-icon">⬡</span> ResumeHub</div>
+      <h2 class="auth-title">ورود به حساب</h2>
+      <p class="auth-subtitle">خوش برگشتی 👋</p>
+      <div id="login-error" class="error-msg hidden"></div>
+      <div class="form-group">
+        <label>نام کاربری</label>
+        <input type="text" id="login-username" placeholder="نام کاربری" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" id="login-password" placeholder="رمز عبور" class="form-input">
+      </div>
+      <button class="btn-primary btn-full" onclick="doLogin()">ورود</button>
+      <p class="auth-switch">حساب نداری؟ <a onclick="showPage('page-register')">ثبت‌نام</a></p>
+      <button class="btn-back" onclick="showPage('page-landing')">← بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD (member) ===== -->
+<div id="page-dashboard" class="page">
+  <nav class="navbar navbar-dark">
+    <div class="nav-logo"><span class="logo-icon">⬡</span><span class="logo-text">ResumeHub</span></div>
+    <div class="nav-center" id="nav-tabs">
+      <button class="nav-tab active-tab" onclick="switchTab('tab-home', this)">خانه</button>
+      <button class="nav-tab" onclick="switchTab('tab-explore', this)">کاوش</button>
+      <button class="nav-tab" id="nav-tab-my-resume" onclick="switchTab('tab-my-resume', this)">رزومه من</button>
+      <button class="nav-tab" id="nav-tab-add-resume" onclick="switchTab('tab-add-resume', this)">+ افزودن رزومه</button>
+      <button class="nav-tab" onclick="switchTab('tab-global-chat', this)">💬 چت عمومی</button>
+      <button class="nav-tab" onclick="switchTab('tab-profile', this)">👤 پروفایل</button>
+    </div>
+    <div class="nav-user">
+      <span id="nav-username-display" class="nav-uname"></span>
+      <div class="user-avatar-nav" id="nav-avatar"></div>
+      <button class="btn-logout" onclick="doLogout()">خروج</button>
+    </div>
+  </nav>
+
+  <!-- TAB: HOME -->
+  <div id="tab-home" class="tab-content active-tab-content">
+    <div class="dashboard-home">
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2>سلام، <span id="welcome-name"></span> 👋</h2>
+          <p id="welcome-sub">پروفایلت رو کامل کن و دیده بشو</p>
+        </div>
+        <div class="user-rank-card" id="rank-card-section">
+          <div class="rank-icon" id="home-rank-icon">🥉</div>
+          <div class="rank-info">
+            <div class="rank-title" id="home-rank-title">مبتدی</div>
+            <div class="rank-score">امتیاز: <span id="home-score">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid" id="home-stats-grid">
+        <div class="stat-card"><div class="sc-icon">👁</div><div class="sc-value" id="my-views">0</div><div class="sc-label">بازدید رزومه</div></div>
+        <div class="stat-card"><div class="sc-icon">❤️</div><div class="sc-value" id="my-likes">0</div><div class="sc-label">لایک دریافتی</div></div>
+        <div class="stat-card"><div class="sc-icon">⬇️</div><div class="sc-value" id="my-downloads">0</div><div class="sc-label">دانلود سورس</div></div>
+        <div class="stat-card"><div class="sc-icon">📄</div><div class="sc-value" id="my-resume-count">0</div><div class="sc-label">رزومه‌ها</div></div>
+      </div>
+
+      <div class="leaderboard-section">
+        <h3 class="section-title">🏆 جدول امتیازات</h3>
+        <div id="leaderboard-list" class="leaderboard-list"></div>
+      </div>
+
+      <div class="active-users-section">
+        <h3 class="section-title">🟢 کاربران آنلاین</h3>
+        <div id="active-users-list" class="active-users-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: EXPLORE -->
+  <div id="tab-explore" class="tab-content">
+    <div class="explore-container">
+      <div class="explore-header">
+        <h2>کاوش در رزومه‌ها</h2>
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="🔍 جستجو در رزومه‌ها..." class="form-input search-input" oninput="searchResumes()">
+        </div>
+        <div class="filter-tags">
+          <button class="filter-btn active" onclick="filterByTag('all', this)">همه</button>
+          <button class="filter-btn" onclick="filterByTag('frontend', this)">Frontend</button>
+          <button class="filter-btn" onclick="filterByTag('backend', this)">Backend</button>
+          <button class="filter-btn" onclick="filterByTag('design', this)">Design</button>
+          <button class="filter-btn" onclick="filterByTag('mobile', this)">Mobile</button>
+          <button class="filter-btn" onclick="filterByTag('data', this)">Data Science</button>
+          <button class="filter-btn" onclick="filterByTag('devops', this)">DevOps</button>
+        </div>
+      </div>
+      <div id="explore-grid" class="resumes-grid"></div>
+    </div>
+  </div>
+
+  <!-- TAB: MY RESUME (member only) -->
+  <div id="tab-my-resume" class="tab-content">
+    <div class="my-resume-container">
+      <h2 class="section-title">رزومه‌های من</h2>
+      <div id="my-resumes-grid" class="resumes-grid"></div>
+      <div id="no-resume-msg" class="empty-state">
+        <div class="empty-icon">📄</div>
+        <h3>هنوز رزومه‌ای اضافه نکردی</h3>
+        <p>اولین رزومه‌ات رو بساز و به اشتراک بذار</p>
+        <button class="btn-primary" onclick="switchTab('tab-add-resume', null)">+ افزودن رزومه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: ADD RESUME (member only) -->
+  <div id="tab-add-resume" class="tab-content">
+    <div class="add-resume-container">
+      <h2 class="section-title">✨ افزودن رزومه جدید</h2>
+      <div id="add-resume-error" class="error-msg hidden"></div>
+      <div id="add-resume-success" class="success-msg hidden"></div>
+      <div class="form-card">
+        <div class="form-section">
+          <h3>📋 اطلاعات اصلی</h3>
+          <div class="form-group">
+            <label>عنوان رزومه (اختیاری)</label>
+            <input type="text" id="res-title" placeholder="مثال: Full Stack Developer | React & Node.js" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>توضیحات (اختیاری)</label>
+            <textarea id="res-description" placeholder="درباره خودت و مهارت‌هات بنویس..." class="form-textarea"></textarea>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>🎯 تخصص‌ها</h3>
+          <div class="skills-selector">
+            <div class="skill-categories">
+              <button class="skill-cat active" onclick="setSkillCat('frontend', this)">Frontend</button>
+              <button class="skill-cat" onclick="setSkillCat('backend', this)">Backend</button>
+              <button class="skill-cat" onclick="setSkillCat('mobile', this)">Mobile</button>
+              <button class="skill-cat" onclick="setSkillCat('design', this)">Design</button>
+              <button class="skill-cat" onclick="setSkillCat('data', this)">Data Science</button>
+              <button class="skill-cat" onclick="setSkillCat('devops', this)">DevOps</button>
+            </div>
+            <div id="main-category-display" class="main-cat-badge">Frontend</div>
+          </div>
+          <div class="form-group">
+            <label>مهارت‌ها (با کاما جدا کن)</label>
+            <input type="text" id="res-skills" placeholder="React, TypeScript, Node.js, MongoDB" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>سطح تجربه</label>
+            <select id="res-experience" class="form-select">
+              <option value="junior">Junior (0-2 سال)</option>
+              <option value="mid">Mid-level (2-5 سال)</option>
+              <option value="senior">Senior (5+ سال)</option>
+              <option value="lead">Tech Lead / Architect</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>📎 فایل‌ها و رسانه</h3>
+          <div class="upload-area" id="photo-upload-area" onclick="document.getElementById('photo-input').click()">
+            <div class="upload-icon">🖼️</div>
+            <p>عکس پروفایل آپلود کن (اختیاری)</p>
+            <span class="upload-hint">PNG، JPG تا ۵ مگابایت</span>
+            <input type="file" id="photo-input" accept="image/*" hidden onchange="handlePhotoUpload(event)">
+          </div>
+          <div id="photo-preview" class="file-preview hidden"></div>
+          <div class="upload-area" id="source-upload-area" onclick="document.getElementById('source-input').click()">
+            <div class="upload-icon">💾</div>
+            <p>آپلود سورس کد (اختیاری)</p>
+            <span class="upload-hint">ZIP، RAR، tar.gz تا ۵۰ مگابایت</span>
+            <input type="file" id="source-input" accept=".zip,.rar,.tar.gz,.gz" hidden onchange="handleSourceUpload(event)">
+          </div>
+          <div id="source-preview" class="file-preview hidden"></div>
+        </div>
+        <div class="form-section">
+          <h3>🔗 لینک‌ها</h3>
+          <div class="form-group"><label>GitHub (اختیاری)</label><input type="text" id="res-github" placeholder="https://github.com/username" class="form-input"></div>
+          <div class="form-group"><label>LinkedIn (اختیاری)</label><input type="text" id="res-linkedin" placeholder="https://linkedin.com/in/username" class="form-input"></div>
+          <div class="form-group"><label>وب‌سایت شخصی (اختیاری)</label><input type="text" id="res-website" placeholder="https://yoursite.com" class="form-input"></div>
+        </div>
+        <button class="btn-primary btn-full btn-large" onclick="submitResume()">🚀 انتشار رزومه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: GLOBAL CHAT -->
+  <div id="tab-global-chat" class="tab-content">
+    <div class="global-chat-container">
+      <div class="chat-header-bar">
+        <h2>💬 چت عمومی</h2>
+        <span class="chat-online-count" id="global-chat-online">۰ نفر آنلاین</span>
+      </div>
+      <div id="global-chat-messages" class="chat-messages-area"></div>
+      <div class="chat-input-row">
+        <input type="text" id="global-chat-input" class="form-input chat-input" placeholder="پیامت رو بنویس..." onkeydown="if(event.key==='Enter') sendGlobalChat()">
+        <button class="btn-primary chat-send-btn" onclick="sendGlobalChat()">ارسال ↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PROFILE -->
+  <div id="tab-profile" class="tab-content">
+    <div class="profile-container">
+      <h2 class="section-title">👤 پروفایل من</h2>
+      <div class="profile-card">
+        <div class="profile-avatar-section">
+          <div class="profile-avatar-big" id="profile-avatar-display"></div>
+          <button class="btn-ghost btn-sm" onclick="document.getElementById('profile-photo-input').click()">تغییر عکس</button>
+          <input type="file" id="profile-photo-input" accept="image/*" hidden onchange="handleProfilePhoto(event)">
+        </div>
+        <div class="profile-form">
+          <div class="form-group">
+            <label>نام نمایشی</label>
+            <input type="text" id="profile-displayname" class="form-input" placeholder="نام نمایشی">
+          </div>
+          <div class="form-group">
+            <label>بیو (معرفی کوتاه)</label>
+            <textarea id="profile-bio" class="form-textarea" placeholder="یه چیز کوتاه درباره خودت بنویس..." rows="3"></textarea>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">نام کاربری:</span>
+            <span id="profile-username-show" class="profile-info-val"></span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">نقش:</span>
+            <span id="profile-role-show" class="profile-info-val"></span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">عضویت از:</span>
+            <span id="profile-joined-show" class="profile-info-val"></span>
+          </div>
+          <button class="btn-primary" onclick="saveProfile()">💾 ذخیره تغییرات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESUME DETAIL PAGE ===== -->
+<div id="page-resume-detail" class="page">
+  <div class="detail-container">
+    <button class="btn-back-detail" id="detail-back-btn">← بازگشت</button>
+    <div id="resume-detail-content"></div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="page-admin" class="page">
+  <nav class="navbar navbar-dark admin-nav">
+    <div class="nav-logo"><span class="logo-icon">⬡</span><span class="logo-text">پنل ادمین</span></div>
+    <div class="nav-center">
+      <button class="nav-tab active-tab" onclick="adminSwitchTab('admin-tab-support', this)">💬 پشتیبانی</button>
+      <button class="nav-tab" onclick="adminSwitchTab('admin-tab-users', this)">👥 کاربران</button>
+    </div>
+    <div class="nav-user">
+      <span style="color:var(--accent);font-size:0.85rem;">ادمین</span>
+      <button class="btn-logout" onclick="adminLogout()">خروج</button>
+    </div>
+  </nav>
+
+  <!-- ADMIN TAB: SUPPORT -->
+  <div id="admin-tab-support" class="tab-content active-tab-content">
+    <div class="admin-support-container">
+      <div class="admin-chat-list" id="admin-chat-list"></div>
+      <div class="admin-chat-panel" id="admin-chat-panel">
+        <div class="admin-chat-placeholder">
+          <div style="font-size:3rem">💬</div>
+          <p>یک مکالمه انتخاب کن</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN TAB: USERS -->
+  <div id="admin-tab-users" class="tab-content">
+    <div class="admin-users-container">
+      <div class="admin-users-header">
+        <div class="admin-stat-card"><div class="asc-val" id="admin-total-users">0</div><div class="asc-label">کل کاربران</div></div>
+        <div class="admin-stat-card"><div class="asc-val" id="admin-online-users">0</div><div class="asc-label">آنلاین</div></div>
+        <div class="admin-stat-card"><div class="asc-val" id="admin-total-resumes">0</div><div class="asc-label">رزومه</div></div>
+        <div class="admin-stat-card"><div class="asc-val" id="admin-total-likes">0</div><div class="asc-label">لایک</div></div>
+      </div>
+      <h3 class="section-title" style="margin:24px 0 16px;">لیست کاربران</h3>
+      <div id="admin-users-list" class="admin-users-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- ===== SUPPORT CHAT WIDGET ===== -->
+<div id="support-widget" class="support-widget hidden">
+  <div id="support-chat-box" class="support-chat-box hidden">
+    <div class="support-chat-header">
+      <div class="support-header-info">
+        <div class="support-avatar-icon">🎧</div>
+        <div>
+          <div class="support-title">پشتیبانی ResumeHub</div>
+          <div class="support-status">آنلاین</div>
+        </div>
+      </div>
+      <button class="support-close-btn" onclick="toggleSupportChat()">✕</button>
+    </div>
+    <div id="support-messages" class="support-messages"></div>
+    <div class="support-input-row">
+      <input type="text" id="support-input" class="form-input support-input" placeholder="پیام بنویسید..." onkeydown="if(event.key==='Enter') sendSupportMsg()">
+      <button class="btn-primary support-send" onclick="sendSupportMsg()">↑</button>
+    </div>
+  </div>
+  <button class="support-toggle-btn" onclick="toggleSupportChat()" id="support-btn">
+    <span class="support-btn-icon">🎧</span>
+    <span class="support-badge hidden" id="support-badge">0</span>
+  </button>
+</div>
+
+<!-- ===== DB INIT MODAL ===== -->
+<div id="db-modal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-icon">⬡</div>
+    <h3>ResumeHub</h3>
+    <p>در حال راه‌اندازی...</p>
+    <div class="modal-progress"><div class="modal-progress-bar" id="modal-progress-bar"></div></div>
+    <div id="modal-status">شروع...</div>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
